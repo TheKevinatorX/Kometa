@@ -1,0 +1,320 @@
+#################################
+### KOMETA CONFIGURATION FILE ###
+#################################
+
+libraries:
+  #========== MOVIES ==========#
+  Movies:
+    collection_files:
+      # COLLECTIONS PER RESOLUTION
+      - default: resolution
+        template_variables:
+          use_separator: false
+          sort_by: release.desc
+      # COLLECTIONS PER STREAMING SERVICE
+      - default: streaming
+        template_variables:
+          use_separator: false
+          sort_by: title.asc
+      # COLLECTIONS PER CONTENT RATING
+      - default: content_rating_us
+        template_variables:
+          use_separator: false
+          use_other: false
+          sort_by: title.
+    # OVERLAYS
+    remove_overlays: false
+    reapply_overlays: true
+    overlay_files:
+      - file: config/overlays/gradient_code.yml
+      - default: resolution
+        template_variables:
+          horizontal_offset: 15
+          horizontal_align: left
+          vertical_offset: 15
+          vertical_align: top
+          back_width: 295
+          back_color: "#0000001A"
+          font: config/overlays/fonts/AvenirNextLTPro-Bold.ttf
+          font_size: 56
+      - default: runtimes
+        template_variables:
+          text: ""
+          horizontal_offset: 10
+          horizontal_align: right
+          vertical_offset: 25
+          vertical_align: bottom
+          back_width: 250
+          back_color: "#0000001A"
+          font: config/overlays/fonts/AvenirNextLTPro-Bold.ttf
+          font_size: 56
+      - file: config/overlays/rating_code.yml
+    # FOR DAPS
+    operations:
+      assets_for_all: true
+      mass_critic_rating_update: imdb
+  #========== SHOWS ==========#
+  Shows:
+    collection_files:
+      # COLLECTIONS PER RESOLUTION
+      - default: resolution
+        template_variables:
+          use_separator: false
+          sort_by: release.desc
+      # COLLECTIONS PER STREAMING SERVICE
+      - default: streaming
+        template_variables:
+          use_separator: false
+          sort_by: title.asc
+      # COLLECTIONS PER CONTENT RATING
+      - default: content_rating_us
+        template_variables:
+          use_separator: false
+          use_other: false
+          sort_by: title.asc
+    # OVERLAYS
+    remove_overlays: true
+    reapply_overlays: false
+    overlay_files:
+      - file: config/overlays/gradient_code.yml
+      - default: resolution
+        template_variables:
+          builder_level: show
+          horizontal_offset: 15
+          horizontal_align: left
+          vertical_offset: 15
+          vertical_align: top
+          back_width: 295
+          back_color: "#0000001A"
+          font: config/overlays/fonts/AvenirNextLTPro-Bold.ttf
+          font_size: 56
+      - default: status
+        template_variables:
+          builder_level: show
+          text_airing: S T R E A M I N G
+          text_canceled: C A N C E L E D
+          text_ended: F I N I S H E D
+          text_returning: R E T U R N I N G
+          horizontal_align: right
+          horizontal_offset: 10
+          vertical_align: bottom
+          vertical_offset: 18
+          back_color: "#0000001A"
+          back_align: center
+          back_radius: 30
+          back_width: 525
+          back_height: 110
+          font: config/overlays/fonts/AvenirNextLTPro-Bold.ttf
+          font_size: 56
+          font_color_airing: "#08cc08"
+          font_color_canceled: "#ed0c0c"
+          font_color_ended: "#135ef2"
+          font_color_returning: "#d9d90b"
+      - file: config/overlays/rating_code.yml
+    # FOR DAPS
+    operations:
+      assets_for_all: true
+      mass_critic_rating_update: imdb
+  #========== ANIMES ==========#
+  Animes:
+    collection_files:
+      # COLLECTIONS PER RESOLUTION
+      - default: resolution
+        template_variables:
+          use_separator: false
+          sort_by: release.desc
+      # COLLECTIONS PER STREAMING SERVICE
+      - default: streaming
+        template_variables:
+          use_separator: false
+          sort_by: title.asc
+      # COLLECTIONS PER CONTENT RATING
+      - default: content_rating_us
+        template_variables:
+          use_separator: false
+          use_other: false
+          sort_by: title.asc
+    # OVERLAYS
+    remove_overlays: true
+    reapply_overlays: false
+    overlay_files:
+      - file: config/overlays/gradient_code.yml
+      - default: resolution
+        template_variables:
+          builder_level: show
+          horizontal_offset: 15
+          horizontal_align: left
+          vertical_offset: 15
+          vertical_align: top
+          back_width: 295
+          back_color: "#0000001A"
+          font: config/overlays/fonts/AvenirNextLTPro-Bold.ttf
+          font_size: 56
+      - default: status
+        template_variables:
+          builder_level: show
+          text_airing: S T R E A M I N G
+          text_canceled: C A N C E L E D
+          text_ended: F I N I S H E D
+          text_returning: R E T U R N I N G
+          horizontal_align: right
+          horizontal_offset: 10
+          vertical_align: bottom
+          vertical_offset: 18
+          back_color: "#0000001A"
+          back_align: center
+          back_radius: 30
+          back_width: 525
+          back_height: 110
+          font: config/overlays/fonts/AvenirNextLTPro-Bold.ttf
+          font_size: 56
+          font_color_airing: "#08cc08"
+          font_color_canceled: "#ed0c0c"
+          font_color_ended: "#135ef2"
+          font_color_returning: "#d9d90b"
+      - file: config/overlays/rating_code.yml
+    # FOR DAPS
+    operations:
+      assets_for_all: true
+      mass_critic_rating_update: imdb
+settings:
+  run_order:
+    - operations
+    - metadata
+    - collections
+    - overlays
+  cache: true
+  cache_expiration: 60
+  asset_directory: /assets
+  asset_folders: true
+  asset_depth: 0
+  create_asset_folders: true
+  prioritize_assets: true
+  dimensional_asset_rename: false
+  download_url_assets: false
+  show_missing_season_assets: false
+  show_missing_episode_assets: false
+  show_asset_not_needed: true
+  sync_mode: append
+  minimum_items: 1
+  default_collection_order:
+  delete_below_minimum: true
+  delete_not_scheduled: false
+  run_again_delay: 2
+  missing_only_released: false
+  only_filter_missing: false
+  show_unmanaged: true
+  show_unconfigured: true
+  show_filtered: false
+  show_options: true
+  show_missing: true
+  show_missing_assets: true
+  save_report: false
+  tvdb_language: eng
+  ignore_ids:
+  ignore_imdb_ids:
+  item_refresh_delay: 0
+  playlist_sync_to_users: all
+  playlist_exclude_users:
+  playlist_report: false
+  verify_ssl: true
+  custom_repo:
+  overlay_artwork_filetype: jpg
+  overlay_artwork_quality: 75
+  show_unfiltered: false
+webhooks:
+  error:
+  version:
+  run_start: <<webhook>>
+  run_end: <<webhook>>
+  changes:
+  delete:
+plex:
+  url: http://<<localip>>:32400
+  token: <<plextoken>>
+  timeout: 60
+  db_cache:
+  clean_bundles: false
+  empty_trash: false
+  optimize: false
+  verify_ssl:
+tmdb:
+  apikey: <<tmdbapi>>
+  language: en
+  cache_expiration: 60
+  region:
+tautulli:
+  url: http://<<localip>>:8181
+  apikey: <<tautulliapi>>
+github:
+  token: <<githubtoken>>
+omdb:
+  apikey: <<omdbapi>>
+  cache_expiration: 60
+mdblist:
+  apikey: <<mdblistapi>>
+  cache_expiration: 60
+notifiarr:
+  apikey: <<notifiarrapi>>
+gotify:
+  url: http://<<localip>>:8010
+  token: <<gotifytoken>>
+anidb:
+  username: <<anidbusername>>
+  password: <<anidbpassword>>
+  language: en
+  client: <<anidbclient>>
+radarr:
+  url: http://<<localip>>:7878
+  token: <<radarrtoken>>
+  add_missing: false
+  add_existing: false
+  upgrade_existing: false
+  monitor_existing: false
+  root_folder_path:
+  monitor: true
+  availability:
+  quality_profile:
+  tag:
+  search: false
+  radarr_path:
+  plex_path:
+  ignore_cache: false
+sonarr:
+  url: http://<<localip>>:8989
+  token: <<sonarrtoken>>
+  add_missing: false
+  add_existing: false
+  upgrade_existing: false
+  monitor_existing: false
+  root_folder_path:
+  monitor: all
+  quality_profile:
+  language_profile:
+  series_type:
+  season_folder: true
+  tag:
+  search: false
+  cutoff_search: false
+  sonarr_path:
+  plex_path:
+  ignore_cache: false
+trakt:
+  client_id: <<traktclientid>>
+  client_secret: <<traktclientsecret>>
+  pin:
+  authorization:
+    access_token:
+    token_type:
+    expires_in:
+    refresh_token:
+    scope: public
+    created_at:
+mal:
+  client_id: <<malclientid>>
+  client_secret: <<malclientsecret>>
+  authorization:
+    access_token:
+    token_type:
+    expires_in:
+    refresh_token:

@@ -1,0 +1,13 @@
+#========== KOMETA IGNORE ==========#
+
+# Ignore Directories #
+/logs
+
+# Ignore Files
+.env
+*cache*
+UUID
+/overlays/Animes*
+/overlays/Movies*
+/overlays/Shows*
+/overlays/temp*

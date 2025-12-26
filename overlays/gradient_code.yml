@@ -1,0 +1,6 @@
+overlays:
+  gradient:
+    overlay:
+      name: gradient
+      file: config/overlays/images/gradient.png
+    plex_all: true
